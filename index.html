@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notificador BR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💸 Notificador BR 💸</h1>
+            <p>Disparador de Notificações Instantâneas</p>
+        </header>
+
+        <main>
+            <!-- SEÇÃO: CONFIGURAÇÕES GERAIS -->
+            <section class="card">
+                <h2>⚙️ Configurações de Disparo</h2>
+                
+                <div class="form-group">
+                    <label for="notificationAmount">Quantidade de Notificações:</label>
+                    <input type="number" id="notificationAmount" min="1" value="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="timeValue">Intervalo entre Notificações:</label>
+                    <div class="input-group">
+                        <input type="number" id="timeValue" min="0.1" value="5" step="0.1">
+                        <select id="timeUnit">
+                            <option value="seconds">Segundos</option>
+                            <option value="minutes" selected>Minutos</option>
+                            <option value="hours">Horas</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO: MODELOS BANCÁRIOS -->
+            <section class="card">
+                <h2>🏦 Modelos Bancários</h2>
+                <p>Selecione um modelo para preencher automaticamente.</p>
+
+                <div class="bank-grid">
+                    <!-- Nubank -->
+                    <div class="bank-card" onclick="loadBankTemplate('nubank', 'saque')">
+                        <img src="https://logodownload.org/wp-content/uploads/2020/04/nubank-logo-1.png" alt="Nubank">
+                        <span>Saque</span>
+                    </div>
+                    <div class="bank-card" onclick="loadBankTemplate('nubank', 'deposito')">
+                        <img src="https://logodownload.org/wp-content/uploads/2020/04/nubank-logo-1.png" alt="Nubank">
+                        <span>Depósito</span>
+                    </div>
+
+                    <!-- Banco do Brasil -->
+                    <div class="bank-card" onclick="loadBankTemplate('bancodobrasil', 'saque')">
+                        <img src="https://logodownload.org/wp-content/uploads/2018/09/banco-do-brasil-logo-1.png" alt="Banco do Brasil">
+                        <span>Saque</span>
+                    </div>
+                    <div class="bank-card" onclick="loadBankTemplate('bancodobrasil', 'deposito')">
+                        <img src="https://logodownload.org/wp-content/uploads/2018/09/banco-do-brasil-logo-1.png" alt="Banco do Brasil">
+                        <span>Depósito</span>
+                    </div>
+
+                    <!-- Itaú -->
+                    <div class="bank-card" onclick="loadBankTemplate('itau', 'transferencia')">
+                        <img src="https://logodownload.org/wp-content/uploads/2018/11/itau-logo-1.png" alt="Itaú">
+                        <span>Transferência</span>
+                    </div>
+                    <div class="bank-card" onclick="loadBankTemplate('itau', 'pix')">
+                        <img src="https://logodownload.org/wp-content/uploads/2018/11/itau-logo-1.png" alt="Itaú">
+                        <span>PIX Recebido</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEÇÃO: PERSONALIZAÇÃO -->
+            <section class="card">
+                <h2>🎨 Personalização</h2>
+
+                <div class="form-group">
+                    <label for="notificationTitle">Título:</label>
+                    <input type="text" id="notificationTitle" placeholder="Título da notificação">
+                </div>
+
+                <div class="form-group">
+                    <label for="notificationMessage">Mensagem:</label>
+                    <textarea id="notificationMessage" placeholder="Mensagem da notificação"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="notificationValue">Valor (R$):</label>
+                    <input type="number" id="notificationValue" min="0" step="0.01" placeholder="0,00">
+                </div>
+            </section>
+
+            <!-- BOTÃO DE DISPARO -->
+            <button id="fireButton" class="fire-button">🔥 Disparar Notificações</button>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
